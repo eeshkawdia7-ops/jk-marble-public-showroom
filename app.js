@@ -6,9 +6,9 @@ document.querySelectorAll("[data-photo]").forEach((slot) => {
   image.decoding = "async";
   image.loading = slot.dataset.photo === "hero.png" ? "eager" : "lazy";
   image.addEventListener("load", () => {
-    slot.prepend(image);
     slot.classList.add("has-photo");
   }, { once: true });
+  slot.prepend(image);
   image.src = `/images/${encodeURIComponent(slot.dataset.photo)}`;
 });
 
